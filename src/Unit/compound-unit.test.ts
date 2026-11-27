@@ -1,5 +1,3 @@
-import "@/mocks/firebot-modules";
-import { logger } from "@/shared/firebot-modules";
 import { UnitParser } from "@/unit-parser";
 import { Prefix } from "./prefix";
 import { Unit } from "./unit";

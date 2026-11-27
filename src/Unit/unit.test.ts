@@ -1,8 +1,6 @@
-import "@/mocks/firebot-modules";
-import { logger } from "@/shared/firebot-modules";
-import { UnitError, ValueError } from "../errors";
+import { UnitError, ValueError } from "@/errors";
 import { Prefix } from "./prefix";
-import { Quantity } from "../quantity";
+import { Quantity } from "@/quantity";
 import { Unit } from "./unit";
 import { UnitDimensions } from "./abstract-unit";
 import { PrefixedUnit } from "./prefixed-unit";

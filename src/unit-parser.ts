@@ -1,9 +1,10 @@
-import { UnitNotFoundError } from "./errors";
-import { AbstractUnit } from "./Unit/abstract-unit";
-import { Prefix } from "./Unit/prefix";
-import { Unit } from "./Unit/unit";
-import { logger } from "@shared/firebot-modules";
+import { UnitNotFoundError } from "@/errors";
+import { AbstractUnit } from "@/Unit/abstract-unit";
+import { Prefix } from "@/Unit/prefix";
+import { Unit } from "@/Unit/unit";
+import firebot from "@crowbartools/firebot-types";
 
+const logger = firebot.logger;
 
 export class UnitParser {
     static registeredUnits: {[key: string]: Unit} = {};

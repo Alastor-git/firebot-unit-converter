@@ -1,16 +1,16 @@
-import { ReplaceVariable } from "@crowbartools/firebot-custom-scripts-types/types/modules/replace-variable-manager";
-import { Effects } from "@crowbartools/firebot-custom-scripts-types/types/effects";
 import { OutputDataType, VariableCategory } from "@shared/variable-constants";
 import { ParseMath } from "@/math-parser";
-import { logger } from "@/shared/firebot-modules";
 import { AbstractUnit } from "@/Unit/abstract-unit";
 import { UnitConverterError, ValueError } from "@/errors";
 import { Quantity } from "@/quantity";
 import { Unit } from "@/Unit/unit";
 import { UnitParser } from "@/unit-parser";
 import { PrefixedUnit } from "@/Unit/prefixed-unit";
+import firebot, { ReplaceVariable, Trigger } from "@crowbartools/firebot-types";
 
-export const unitConvertVariable: ReplaceVariable = {
+const logger = firebot.logger;
+
+export const unitConvertVariable: ReplaceVariable  = {
     definition: {
         handle: "unitConvert",
         usage: "unitConvert[expression, newUnit, decimals?]",
@@ -40,7 +40,7 @@ export const unitConvertVariable: ReplaceVariable = {
         categories: [VariableCategory.COMMON, VariableCategory.NUMBERS],
         possibleDataOutput: [OutputDataType.TEXT]
     },
-    evaluator: function (trigger: Effects.Trigger, subject: string, target: string, decimals: number = 3): string {
+    evaluator: function (trigger: Trigger, subject: string, target: string, decimals: number = 3): string {
         try {
             const parsedSubject = ParseMath.match(subject).parseUnits().collapse();
             let parsedTarget = ParseMath.match(target).parseUnits().collapse();
@@ -107,7 +107,7 @@ export const unitConvertVariable: ReplaceVariable = {
                 logger.debug(err.message);
                 return err.message;
             }
-            logger.debug(err);
+            logger.debug(JSON.stringify(err));
             return '';
         }
     }

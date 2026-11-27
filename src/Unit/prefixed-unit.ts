@@ -7,7 +7,7 @@ import { CompoundUnit } from "./compound-unit";
 import { AbstractBasedUnit } from "./abstract-based-unit";
 
 export class PrefixedUnit extends AbstractBasedUnit {
-    _prefix: Prefix | null;
+    _prefix: Prefix | null = null;
     baseUnit: Unit;
 
     constructor(prefix: Prefix, unit: Unit, unitSymbol?: string) {

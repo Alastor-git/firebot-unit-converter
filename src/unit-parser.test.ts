@@ -1,11 +1,10 @@
-import "@/mocks/firebot-modules";
-import { logger } from "./shared/firebot-modules";
-import { Unit } from "./Unit/unit";
-import { UnitParser } from "./unit-parser";
-import { Prefix } from "./Unit/prefix";
-import { UnitNotFoundError } from "./errors";
-import { AbstractUnit } from "./Unit/abstract-unit";
-import { PrefixedUnit } from "./Unit/prefixed-unit";
+import firebot from "@crowbartools/firebot-types";
+import { Unit } from "@/Unit/unit";
+import { UnitParser } from "@/unit-parser";
+import { Prefix } from "@/Unit/prefix";
+import { UnitNotFoundError } from "@/errors";
+import { AbstractUnit } from "@/Unit/abstract-unit";
+import { PrefixedUnit } from "@/Unit/prefixed-unit";
 
 const unit_g: Unit = new Unit('g', 'gramme', { M: 1 }, 10, 1, 0); // eslint-disable-line camelcase
 const unit_kg: Unit = new Unit('kg', 'kilogramme', { M: 1 }, 10, 1e3, 0); // eslint-disable-line camelcase
@@ -25,40 +24,40 @@ test('registerUnit - valid registration', () => {
     let expectedMessage: string;
     expectedMessage = `UnitConverter: Registering unit gramme under symbol g. `;
     UnitParser.registerUnit(unit_g);
-    expect(logger.info).toHaveBeenLastCalledWith(expectedMessage);
+    expect(firebot.logger.info).toHaveBeenLastCalledWith(expectedMessage);
     expectedMessage = `UnitConverter: Registering unit kilogramme under symbol kg. `;
     UnitParser.registerUnit(unit_kg);
-    expect(logger.info).toHaveBeenLastCalledWith(expectedMessage);
+    expect(firebot.logger.info).toHaveBeenLastCalledWith(expectedMessage);
 
     UnitParser.registerUnit(unit_in);
     expectedMessage = `UnitConverter: Registering unit inch under symbol in. `;
-    expect(logger.info).toHaveBeenCalledWith(expectedMessage);
+    expect(firebot.logger.info).toHaveBeenCalledWith(expectedMessage);
     expectedMessage = `UnitConverter: Registering unit inch under symbol ''. `;
-    expect(logger.info).toHaveBeenCalledWith(expectedMessage);
+    expect(firebot.logger.info).toHaveBeenCalledWith(expectedMessage);
 });
 
 test('registerPrefix - valid registration', () => {
     let expectedMessage: string;
     expectedMessage = `UnitConverter: Registering prefix kilo under symbol k. `;
     UnitParser.registerPrefix(prefix_k);
-    expect(logger.info).toHaveBeenLastCalledWith(expectedMessage);
+    expect(firebot.logger.info).toHaveBeenLastCalledWith(expectedMessage);
     expectedMessage = `UnitConverter: Registering prefix mili under symbol m. `;
     UnitParser.registerPrefix(prefix_m);
-    expect(logger.info).toHaveBeenLastCalledWith(expectedMessage);
+    expect(firebot.logger.info).toHaveBeenLastCalledWith(expectedMessage);
 });
 
 test('registerUnit - unit in use', () => {
     const expectedMessage: string = `UnitConverter: Unit symbol g already in use. Couldn't register unit gramme. `;
     UnitParser.registerUnit(unit_g);
     UnitParser.registerUnit(unit_g);
-    expect(logger.warn).toHaveBeenLastCalledWith(expectedMessage);
+    expect(firebot.logger.warn).toHaveBeenLastCalledWith(expectedMessage);
 });
 
 test('registerPrefix - prefix in use', () => {
     const expectedMessage: string = `UnitConverter: Prefix symbol k already in use. Couldn't register prefix kilo. `;
     UnitParser.registerPrefix(prefix_k);
     UnitParser.registerPrefix(prefix_k);
-    expect(logger.warn).toHaveBeenLastCalledWith(expectedMessage);
+    expect(firebot.logger.warn).toHaveBeenLastCalledWith(expectedMessage);
 });
 
 test('registerUnit - Already parses', () => {
@@ -66,7 +65,7 @@ test('registerUnit - Already parses', () => {
     UnitParser.registerUnit(unit_g);
     UnitParser.registerPrefix(prefix_k);
     UnitParser.registerUnit(unit_kg);
-    expect(logger.warn).toHaveBeenLastCalledWith(expectedMessage);
+    expect(firebot.logger.warn).toHaveBeenLastCalledWith(expectedMessage);
 });
 
 test('registerPrefix - Already parses', () => {
@@ -74,29 +73,29 @@ test('registerPrefix - Already parses', () => {
     UnitParser.registerUnit(unit_g);
     UnitParser.registerUnit(unit_kg);
     UnitParser.registerPrefix(prefix_k);
-    expect(logger.warn).toHaveBeenLastCalledWith(expectedMessage);
+    expect(firebot.logger.warn).toHaveBeenLastCalledWith(expectedMessage);
 });
 
 test('registerUnit - Creates unit/prefix conflict', () => {
     const expectedMessage: string = `UnitConverter: unit gramme's symbol g is conflicting with unit kilogramme when using prefix k. kg is being parsed as kg. One of them isn't gonna work. `;
     jest.clearAllMocks();
     UnitParser.registerUnit(unit_kg);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
     UnitParser.registerPrefix(prefix_k);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
     UnitParser.registerUnit(unit_g);
-    expect(logger.warn).toHaveBeenLastCalledWith(expectedMessage);
+    expect(firebot.logger.warn).toHaveBeenLastCalledWith(expectedMessage);
 });
 
 test('registerUnit - Avoided conflict due to non prefixable unit', () => {
     const expectedMessage: string = `UnitConverter: minute's symbol min is conflicting with unit miliinch and being parsed as min. One of them isn't gonna work. `;
     jest.clearAllMocks();
     UnitParser.registerUnit(unit_in);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
     UnitParser.registerPrefix(prefix_m);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
     UnitParser.registerUnit(unit_min);
-    expect(logger.warn).toHaveBeenLastCalledWith(expectedMessage);
+    expect(firebot.logger.warn).toHaveBeenLastCalledWith(expectedMessage);
     UnitParser.unregisterPrefixes();
     UnitParser.unregisterUnits();
 
@@ -104,22 +103,22 @@ test('registerUnit - Avoided conflict due to non prefixable unit', () => {
     nonPrefixableUnit_in.prefixable = false; // eslint-disable-line camelcase
     jest.clearAllMocks();
     UnitParser.registerUnit(nonPrefixableUnit_in);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
     UnitParser.registerPrefix(prefix_m);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
     UnitParser.registerUnit(unit_min);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
 });
 
 test('registerPrefix - Avoided conflict due to non prefixable unit', () => {
     const expectedMessage: string = `UnitConverter: Prefix mili's symbol m is creating a conflict between units inch and minute. min is being parsed as min. One of them isn't gonna work. `;
     jest.clearAllMocks();
     UnitParser.registerUnit(unit_in);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
     UnitParser.registerUnit(unit_min);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
     UnitParser.registerPrefix(prefix_m);
-    expect(logger.warn).toHaveBeenLastCalledWith(expectedMessage);
+    expect(firebot.logger.warn).toHaveBeenLastCalledWith(expectedMessage);
     UnitParser.unregisterPrefixes();
     UnitParser.unregisterUnits();
 
@@ -127,11 +126,11 @@ test('registerPrefix - Avoided conflict due to non prefixable unit', () => {
     nonPrefixableUnit_in.prefixable = false; // eslint-disable-line camelcase
     jest.clearAllMocks();
     UnitParser.registerUnit(nonPrefixableUnit_in);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
     UnitParser.registerPrefix(prefix_m);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
     UnitParser.registerUnit(unit_min);
-    expect(logger.warn).not.toHaveBeenCalled();
+    expect(firebot.logger.warn).not.toHaveBeenCalled();
 });
 
 test('parseUnit - valid parse', () => {

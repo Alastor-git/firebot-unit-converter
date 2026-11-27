@@ -1,13 +1,11 @@
-import "@/mocks/firebot-modules";
-import { UnitParser } from "./unit-parser";
-import { ParseMath } from "./math-parser";
-import { DelimiterError, DepthLimitExceededError, InvalidOperationError } from "./errors";
-import { MathTree, Empty, StringSymbol, Numeric, Add, Oppose, Multiply, Divide, Power } from './MathTree';
-import { Unit } from "./Unit/unit";
-import { Prefix } from "./Unit/prefix";
-import { Quantity } from "./quantity";
-import { logger } from "./shared/firebot-modules";
-import { PrefixedUnit } from "./Unit/prefixed-unit";
+import { UnitParser } from "@/unit-parser";
+import { ParseMath } from "@/math-parser";
+import { DelimiterError, DepthLimitExceededError, InvalidOperationError } from "@/errors";
+import { MathTree, Empty, StringSymbol, Numeric, Add, Oppose, Multiply, Divide, Power } from '@/MathTree';
+import { Unit } from "@/Unit/unit";
+import { Prefix } from "@/Unit/prefix";
+import { Quantity } from "@/quantity";
+import { PrefixedUnit } from "@/Unit/prefixed-unit";
 
 /* */
 test('makeTree empty', () => {

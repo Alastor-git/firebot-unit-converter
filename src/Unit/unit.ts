@@ -1,5 +1,5 @@
 import { Prefix } from "./prefix";
-import { Quantity } from "../quantity";
+import { Quantity } from "@/quantity";
 import { PrefixedUnit } from "./prefixed-unit";
 import { AbstractUnit, UnitDimensions } from "./abstract-unit";
 import { CompoundUnit } from "./compound-unit";

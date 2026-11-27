@@ -15,16 +15,16 @@ export type UnitDimensions = {
 };
 
 export abstract class AbstractUnit {
-    symbols: string[];
-    name: string;
+    symbols: string[] = [];
+    name: string = "";
     _preferredUnitSymbol: string | null = null;
 
-    coeff: number;
-    offset: number;
+    coeff: number = 1;
+    offset: number = 0;
 
     // Dimensional quantities
     // -----------------------
-    dimensions: UnitDimensions;
+    dimensions: UnitDimensions = { L:0, M: 0, T: 0, I: 0, THETA: 0, N: 0, J: 0, A: 0, D: 0 };
 
     set preferredUnitSymbol(unitSymbol: string) {
         if (!this.symbols.includes(unitSymbol)) {

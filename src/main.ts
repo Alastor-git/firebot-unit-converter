@@ -1,65 +1,57 @@
-import {
-    Firebot
-} from "@crowbartools/firebot-custom-scripts-types";
-import * as AllUnitConverterVariables from "./variables";
-
-import {
-    logger,
-    initModules,
-    variableManager
-} from "@shared/firebot-modules";
+import firebot, { Plugin } from "@crowbartools/firebot-types";
 
 import * as packageInfo from "../package.json";
-import { PREFIXES, UNITS } from "./shared/data";
-import { UnitParser } from "./unit-parser";
+import { PREFIXES, UNITS } from "@shared/data";
+import { UnitParser } from "@/unit-parser";
+import { unitMathVariable, unitConvertVariable } from "@/variables";
 
-const script: Firebot.CustomScript = {
-    getScriptManifest: () => {
-        return {
-            name: "Unit Converter",
-            description: packageInfo.description,
-            author: packageInfo.author,
-            version: packageInfo.version,
-            firebotVersion: "5",
-            startupOnly: true
-        };
-    },
-    getDefaultParameters: () => ({}),
-    run: ({ modules }) => {
-        // Setup globals
-        initModules(modules);
-        logger.info("Loading Unit Converter...");
-
-        // Register units
-        logger.info("Loading units");
-        UNITS.forEach((unit) => {
-            UnitParser.registerUnit(unit);
-        });
-
-        // Register prefixes
-        logger.info("Loading prefixes");
-        PREFIXES.forEach((prefix) => {
-            UnitParser.registerPrefix(prefix);
-        });
-
-        // Register ReplaceVariables
-        logger.info("Loading variables");
-        for (const variable of Object.values(AllUnitConverterVariables)) {
-            variableManager.registerReplaceVariable(variable);
-        }
-
-        logger.info("Unit Converter loaded");
-    },
-    stop: () => {
-        logger.info("Unloading Unit Converter...");
-
-        logger.info("Unloading units");
-        UnitParser.unregisterUnits();
-        logger.info("Unloading prefixes");
-        UnitParser.unregisterPrefixes();
-
-        logger.info("Unit Converter unloaded");
-    }
+type Params = {
 };
 
-export default script;
+const plugin: Plugin<Params> = {
+  manifest: {
+    name: "Unit Converter Plugin",
+    description: packageInfo.description,
+    icon: {
+      type: "font-awesome", // TODO: Choose and icon
+      name: "fa-flask",
+      color: "#a106de",
+    },
+    version: packageInfo.version,
+    author: packageInfo.author,
+    tags: [], 
+    repo: "https://github.com/Alastor-git/firebot-unit-converter",
+  },
+  registers: {
+    variables: [unitMathVariable, unitConvertVariable],
+  },
+  onLoad: (context) => {
+    firebot.logger.info("Loading Unit Converter Plugin...");
+
+    // Register units
+    firebot.logger.info("Loading units");
+    UNITS.forEach((unit) => {
+        UnitParser.registerUnit(unit);
+    });
+
+    // Register prefixes
+    firebot.logger.info("Loading prefixes");
+    PREFIXES.forEach((prefix) => {
+        UnitParser.registerPrefix(prefix);
+    });
+
+    firebot.logger.info("Unit Converter Plugin loaded");
+  },
+  onUnload: (context) => {
+    firebot.logger.info("Unloading Unit Plugin Converter...");
+
+    firebot.logger.info("Unloading units");
+    UnitParser.unregisterUnits();
+    firebot.logger.info("Unloading prefixes");
+    UnitParser.unregisterPrefixes();
+
+    firebot.logger.info("Unit Converter Plugin unloaded");
+  }
+};
+
+export default plugin;

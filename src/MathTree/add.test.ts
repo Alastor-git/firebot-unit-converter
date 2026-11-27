@@ -1,4 +1,3 @@
-import "@/mocks/firebot-modules";
 import { UnitParser } from "@/unit-parser";
 import { InvalidOperationError, UnitMismatchError, ValueError } from "@/errors";
 import { Unit } from "@/Unit/unit";

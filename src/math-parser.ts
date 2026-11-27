@@ -1,7 +1,9 @@
 import regexEscape from "regex-escape";
-import { DelimiterError, DepthLimitExceededError, InvalidOperationError, UnexpectedError } from "./errors";
-import { MathTree, Empty, StringSymbol, Numeric, Add, Oppose, Multiply, Divide, Power } from './MathTree';
-import { logger } from "./shared/firebot-modules";
+import { DelimiterError, DepthLimitExceededError, InvalidOperationError, UnexpectedError } from "@/errors";
+import { MathTree, Empty, StringSymbol, Numeric, Add, Oppose, Multiply, Divide, Power } from '@/MathTree';
+import firebot from "@crowbartools/firebot-types";
+
+const logger = firebot.logger;
 
 export class ParseMath {
     static groupDelimiters: Record<string, string> = {'(': ')', '[': ']', '{': '}'};

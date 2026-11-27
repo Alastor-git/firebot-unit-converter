@@ -1,7 +1,7 @@
 import { AbstractUnit } from "./abstract-unit";
 
 export abstract class AbstractBasedUnit extends AbstractUnit {
-    _base: number;
+    _base: number = 1;
 
     set base(value: number) {
         this._base = value;

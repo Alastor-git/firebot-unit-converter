@@ -1,10 +1,10 @@
 # Unit Converter
 
-A [Firebot](https://firebot.app) custom script that defines utilities to manupulate units and convert between units.
+A [Firebot](https://firebot.app) Plugin that defines utilities to manupulate units and convert between units.
 
 ## Summary
 
-This script creates 2 replace variables for firebot dedicated to dealing with math involving units. 
+This plugin creates 2 replace variables for firebot dedicated to dealing with math involving units. 
 - `$unitMath[5kg / (3L + 20dL)]` would recognize the units and prefixes, do the math, and return `1 kg*L^-1`.
 - `$unitConvert[5kg / (3L + 20dL), kg/m^3]` would recognize the units and prefixes in both the original and target unit, do the math and conversion, returning `1000 kg*m^-3`.
 
@@ -18,13 +18,13 @@ An optionnal argument allows the user to specify the number of decimals.
 
 ## Installation
 
-To install the script: 
+To install the plugin from file: 
 - Download the [latest release of `firebot-convert-unit.js`](https://github.com/Alastor-git/firebot-unit-converter/releases/download/v1.2.0/firebot-convert-unit.js). 
 - In Firebot, access `File/Open Data Folder` to open your stream profile. 
 - Paste `firebot-convert-unit.js` in the `scripts` folder. 
-- In Firebot's `Settings/Scripts`
-    - Set `Custom Scripts` to `Enabled`
-    - Open `Manage Startup Scripts`, select `Add New Script` and select `firebot-convert-unit.js`
+- In Firebot's `Settings/Plugins & Scripts`
+    - Set `Plugins & Scripts` to `Enabled`
+    - Open `Install From File` and select `firebot-convert-unit.js`
 
 The replace variables should now be available in the `Numbers` section. 
 

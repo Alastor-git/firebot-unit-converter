@@ -1,6 +1,6 @@
-import { UnitMismatchError, ValueError } from "./errors";
-import { AbstractUnit } from "./Unit/abstract-unit";
-import { Unit } from "./Unit/unit";
+import { UnitMismatchError, ValueError } from "@/errors";
+import { AbstractUnit } from "@/Unit/abstract-unit";
+import { Unit } from "@/Unit/unit";
 
 export class Quantity {
     unit: AbstractUnit;

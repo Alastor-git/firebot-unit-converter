@@ -1,25 +1,47 @@
-import "@/mocks/firebot-modules";
-import { logger } from "@shared/firebot-modules";
+import firebot from "@crowbartools/firebot-types";
 
 test("tests mocks of the logger", () => {
     const expectedMessage: string = "test";
-    logger.debug(expectedMessage);
+    firebot.logger.debug(expectedMessage);
 
-    expect(logger.debug).toHaveBeenCalledTimes(1);
-    expect(logger.debug).toHaveBeenCalledWith(expectedMessage);
+    expect(firebot.logger.debug).toHaveBeenCalledTimes(1);
+    expect(firebot.logger.debug).toHaveBeenCalledWith(expectedMessage);
 
-    logger.info(expectedMessage);
+    firebot.logger.info(expectedMessage);
 
-    expect(logger.info).toHaveBeenCalledTimes(1);
-    expect(logger.info).toHaveBeenCalledWith(expectedMessage);
+    expect(firebot.logger.info).toHaveBeenCalledTimes(1);
+    expect(firebot.logger.info).toHaveBeenCalledWith(expectedMessage);
 
-    logger.warn(expectedMessage);
+    firebot.logger.warn(expectedMessage);
 
-    expect(logger.warn).toHaveBeenCalledTimes(1);
-    expect(logger.warn).toHaveBeenCalledWith(expectedMessage);
+    expect(firebot.logger.warn).toHaveBeenCalledTimes(1);
+    expect(firebot.logger.warn).toHaveBeenCalledWith(expectedMessage);
 
-    logger.error(expectedMessage);
+    firebot.logger.error(expectedMessage);
 
-    expect(logger.error).toHaveBeenCalledTimes(1);
-    expect(logger.error).toHaveBeenCalledWith(expectedMessage);
+    expect(firebot.logger.error).toHaveBeenCalledTimes(1);
+    expect(firebot.logger.error).toHaveBeenCalledWith(expectedMessage);
+});
+
+test("tests mocks reset properly", () => {
+    const expectedMessage: string = "test";
+    firebot.logger.debug(expectedMessage);
+
+    expect(firebot.logger.debug).toHaveBeenCalledTimes(1);
+    expect(firebot.logger.debug).toHaveBeenCalledWith(expectedMessage);
+
+    firebot.logger.info(expectedMessage);
+
+    expect(firebot.logger.info).toHaveBeenCalledTimes(1);
+    expect(firebot.logger.info).toHaveBeenCalledWith(expectedMessage);
+
+    firebot.logger.warn(expectedMessage);
+
+    expect(firebot.logger.warn).toHaveBeenCalledTimes(1);
+    expect(firebot.logger.warn).toHaveBeenCalledWith(expectedMessage);
+
+    firebot.logger.error(expectedMessage);
+
+    expect(firebot.logger.error).toHaveBeenCalledTimes(1);
+    expect(firebot.logger.error).toHaveBeenCalledWith(expectedMessage);
 });

@@ -1,51 +1,55 @@
-import "@/mocks/firebot-modules";
-import { logger } from "./shared/firebot-modules";
-import { RunRequest } from "@crowbartools/firebot-custom-scripts-types";
-import customScript from "./main";
+import plugin from "@/main";
+import firebot from "@crowbartools/firebot-types";
 
-test("main default export is the custom script", () => {
-    expect(customScript).not.toBeUndefined();
-    expect(customScript.run).not.toBeUndefined();
-    expect(customScript.stop).not.toBeUndefined();
-    expect(customScript.getScriptManifest).not.toBeUndefined();
-    expect(customScript.getDefaultParameters).not.toBeUndefined();
+test("Validate the plugin definition", () => {
+  expect(plugin).not.toBeUndefined();
+  expect(plugin.manifest).not.toBeUndefined();
+  expect(plugin.onLoad).not.toBeUndefined();
+  expect(plugin.onUnload).not.toBeUndefined();
 });
 
-test("run() calls logger.info with the right messages", async () => {
-    jest.clearAllMocks();
-
-    const runRequest = {
-        parameters: {},
-        modules: { logger: logger }
-    } as unknown as RunRequest<{}>; // eslint-disable-line @typescript-eslint/no-empty-object-type
-
-    await customScript.run(runRequest);
-
-    expect(logger.info).toHaveBeenCalledWith("Loading Unit Converter...");
-    expect(logger.info).toHaveBeenCalledWith("Unit Converter loaded");
-
-    expect(logger.warn).not.toHaveBeenCalled();
+test("registers exposes the message parameter", () => {
+  expect(plugin.registers).not.toBeUndefined();
+  expect(plugin.registers?.variables).not.toBeUndefined();
+  expect(plugin.registers?.variables?.length).toBe(2);
 });
 
-test('stop() calls logger.info with the right messages', () => {
-    jest.clearAllMocks();
-    customScript.stop?.();
-
-    expect(logger.info).toHaveBeenCalledWith("Unloading Unit Converter...");
-    expect(logger.info).toHaveBeenCalledWith("Unit Converter unloaded");
-});
-
-test('getdefaultParameters', () => {
-    expect(customScript.getDefaultParameters()).toMatchObject({});
-});
-
-test('getScriptManifest', () => {
-    const scriptManifest = customScript.getScriptManifest();
+test("Validate manifest structure", () => {
+    const scriptManifest = plugin.manifest;
     expect(scriptManifest).not.toBeUndefined();
-    expect(scriptManifest).toHaveProperty('name', 'Unit Converter');
+    expect(scriptManifest).toHaveProperty('name', 'Unit Converter Plugin');
+    expect(scriptManifest).toHaveProperty('icon');
     expect(scriptManifest).toHaveProperty('description');
     expect(scriptManifest).toHaveProperty('author');
     expect(scriptManifest).toHaveProperty('version');
-    expect(scriptManifest).toHaveProperty('firebotVersion', '5');
-    expect(scriptManifest).toHaveProperty('startupOnly', true);
+    expect(scriptManifest).toHaveProperty('tags');
+    expect(scriptManifest).toHaveProperty('repo', 'https://github.com/Alastor-git/firebot-unit-converter');
+});
+
+test("onLoad logs the configured messages", () => {
+  plugin.onLoad?.({
+    parameters: { },
+  } as Parameters<NonNullable<typeof plugin.onLoad>>[0]);
+
+  expect(firebot.logger.info).toHaveBeenCalledTimes(94);
+  expect(firebot.logger.info).toHaveBeenCalledWith("Loading Unit Converter Plugin...");
+  expect(firebot.logger.info).toHaveBeenCalledWith("Loading units");
+  expect(firebot.logger.info).toHaveBeenCalledWith("Loading prefixes");
+  expect(firebot.logger.info).toHaveBeenCalledWith("Unit Converter Plugin loaded");
+  expect(firebot.logger.warn).not.toHaveBeenCalled();
+  expect(firebot.logger.error).not.toHaveBeenCalled();
+});
+
+test("onUnload logs the configured messages", () => {
+  plugin.onUnload?.({
+    parameters: { },
+  } as Parameters<NonNullable<typeof plugin.onUnload>>[0]);
+
+  expect(firebot.logger.info).toHaveBeenCalledTimes(4);
+  expect(firebot.logger.info).toHaveBeenCalledWith("Unloading Unit Plugin Converter...");
+  expect(firebot.logger.info).toHaveBeenCalledWith("Unloading units");
+  expect(firebot.logger.info).toHaveBeenCalledWith("Unloading prefixes");
+  expect(firebot.logger.info).toHaveBeenCalledWith("Unit Converter Plugin unloaded");
+  expect(firebot.logger.warn).not.toHaveBeenCalled();
+  expect(firebot.logger.error).not.toHaveBeenCalled();
 });

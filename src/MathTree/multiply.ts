@@ -16,7 +16,9 @@ export class Multiply extends MathTree {
     }
 
     collapse(): AbstractUnit | Quantity | number | null {
-        return this.factors.reduce((total, current) => Multiply.collapsePair(total, current), null);
+        return this.factors.reduce(
+            (total: AbstractUnit | Quantity | number | null, current: MathTree) => Multiply.collapsePair(total, current)
+            , null);
     }
 
     static collapsePair(totalValue: AbstractUnit | Quantity | number | null, newFactor: MathTree): AbstractUnit | Quantity | number {

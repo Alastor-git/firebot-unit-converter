@@ -5,7 +5,9 @@ import { AbstractUnit, UnitDimensions } from "./abstract-unit";
 import { Quantity } from "@/quantity";
 import { Prefix } from "./prefix";
 import { UnitParser } from "@/unit-parser";
-import { logger } from "@/shared/firebot-modules";
+import firebot from "@crowbartools/firebot-types";
+
+const logger = firebot.logger;
 
 export type UnitComponent = {
             unit: Unit,

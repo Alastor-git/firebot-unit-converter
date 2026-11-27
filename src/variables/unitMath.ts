@@ -1,11 +1,11 @@
-import { ReplaceVariable } from "@crowbartools/firebot-custom-scripts-types/types/modules/replace-variable-manager";
-import { Effects } from "@crowbartools/firebot-custom-scripts-types/types/effects";
 import { OutputDataType, VariableCategory } from "@shared/variable-constants";
 import { ParseMath } from "@/math-parser";
-import { logger } from "@/shared/firebot-modules";
 import { UnitConverterError, ValueError } from "@/errors";
 import { AbstractUnit } from "@/Unit/abstract-unit";
 import { Quantity } from "@/quantity";
+import firebot, { ReplaceVariable, Trigger } from "@crowbartools/firebot-types";
+
+const logger = firebot.logger;
 
 export const unitMathVariable: ReplaceVariable = {
     definition: {
@@ -33,7 +33,7 @@ export const unitMathVariable: ReplaceVariable = {
         categories: [VariableCategory.COMMON, VariableCategory.NUMBERS],
         possibleDataOutput: [OutputDataType.TEXT]
     },
-    evaluator: function (trigger: Effects.Trigger, subject: string, decimals: number = 3): string {
+    evaluator: function (trigger: Trigger, subject: string, decimals: number = 3): string {
         try {
             const parsedDecimals = Math.trunc(Number(decimals));
             if (isNaN(parsedDecimals)) {
@@ -54,7 +54,7 @@ export const unitMathVariable: ReplaceVariable = {
                 logger.debug(err.message);
                 return err.message;
             }
-            logger.debug(err);
+            logger.debug(JSON.stringify(err));
             return '';
         }
     }

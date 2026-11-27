@@ -1,14 +1,11 @@
-import "@/mocks/firebot-modules";
-import { logger } from "@/shared/firebot-modules";
-import { UnitMismatchError, ValueError } from "./errors";
-import { Quantity } from "./quantity";
-import { UnitDimensions } from "./Unit/abstract-unit";
-import { CompoundUnit } from "./Unit/compound-unit";
-import { Prefix } from "./Unit/prefix";
-import { PrefixedUnit } from "./Unit/prefixed-unit";
-import { Unit } from "./Unit/unit";
-import { UnitParser } from "./unit-parser";
-
+import { UnitMismatchError, ValueError } from "@/errors";
+import { Quantity } from "@/quantity";
+import { UnitDimensions } from "@/Unit/abstract-unit";
+import { CompoundUnit } from "@/Unit/compound-unit";
+import { Prefix } from "@/Unit/prefix";
+import { PrefixedUnit } from "@/Unit/prefixed-unit";
+import { Unit } from "@/Unit/unit";
+import { UnitParser } from "@/unit-parser";
 
 const unitSymbol1: string = "uA";
 const unitSymbol2: string = "uB";

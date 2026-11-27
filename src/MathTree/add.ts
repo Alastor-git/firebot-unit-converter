@@ -16,7 +16,9 @@ export class Add extends MathTree {
     }
 
     collapse(): AbstractUnit | Quantity | number | null {
-        return this.terms.reduce((total, current) => Add.collapsePair(total, current), null);
+        return this.terms.reduce(
+            (total: AbstractUnit | Quantity | number | null, current: MathTree) => Add.collapsePair(total, current)
+            , null);
     }
 
     static collapsePair(totalValue: AbstractUnit | Quantity | number | null, newTerm: MathTree): Quantity | number {

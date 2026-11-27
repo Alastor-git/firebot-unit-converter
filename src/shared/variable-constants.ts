@@ -23,5 +23,7 @@ export enum VariableCategory {
     USER = "user based",
     TEXT = "text",
     NUMBERS = "numbers",
-    ADVANCED = "advanced"
+    ADVANCED = "advanced", 
+    OBS = "obs", 
+    INTEGRATION = "integration"
 }

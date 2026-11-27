@@ -2,23 +2,22 @@
     "compilerOptions": {
         "outDir": "./dist/",
         "target": "ES2022",
-        "module": "CommonJS",
-        "esModuleInterop": true,
+        "module": "ESNext",
+        "moduleResolution": "bundler",
         "allowSyntheticDefaultImports": true,
-        "noImplicitAny": true,
-        "strictNullChecks": true,
-        "sourceMap": true,
-        "moduleResolution": "node",
+        "esModuleInterop": true,
         "resolveJsonModule": true,
+        "noImplicitAny": true,
+        "strict": true,
+        "sourceMap": true,
         "experimentalDecorators": true,
-        "downlevelIteration": true,
-        "skipLibCheck": false,
+        "skipLibCheck": true,
         "baseUrl": ".",
         "paths": {
-            "@/*": ["./src/*"],
-            "@shared/*": ["./src/shared/*"],
-            "@services/*": ["./src/services/*"]
+            "@/*": ["src/*"],
+            "@shared/*": ["src/shared/*"],
+            "@services/*": ["src/services/*"]
         }
     },
-    "include": ["./src/**/*"]
+    "include": ["./src/**/*", "./tsdown.config.mts"]
 }
