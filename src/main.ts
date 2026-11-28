@@ -14,7 +14,7 @@ const plugin: Plugin<Params> = {
     description: packageInfo.description,
     icon: {
       type: "font-awesome", // TODO: Choose and icon
-      name: "fa-flask",
+      name: "fa-calculator",
       color: "#a106de",
     },
     version: packageInfo.version,

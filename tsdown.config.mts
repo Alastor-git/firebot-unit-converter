@@ -27,6 +27,7 @@ export default defineConfig({
   // Firebot provides the types library at runtime; never bundle it.
   deps: {
     neverBundle: ["@crowbartools/firebot-types"],
+    alwaysBundle: ["regex-escape"]
   },
   // No type declarations needed for a plugin bundle.
   dts: false,
