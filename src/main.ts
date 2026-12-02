@@ -19,7 +19,15 @@ const plugin: Plugin<Params> = {
     },
     version: packageInfo.version,
     author: packageInfo.author,
-    tags: [], 
+    tags: [
+      "math",
+      "unit",
+      "units",
+      "conversion",
+      "convert",
+      "chat",
+      "temperature"
+    ], 
     repo: "https://github.com/Alastor-git/firebot-unit-converter",
     minimumFirebotVersion: {major: 5, minor: 67},
   },

@@ -18,13 +18,20 @@ An optionnal argument allows the user to specify the number of decimals.
 
 ## Installation
 
-To install the plugin from file: 
-- Download the [latest release of `ConvertUnitPlugin.js`](https://github.com/Alastor-git/firebot-unit-converter/releases/download/v1.3.0/ConvertUnitPlugin.js). 
+To install the Plugin from the community portal: 
+- In Firebot, go to `Settings`, then to `Settings/Plugins & Scripts`
+- Make sure Plugins & Scripts are enabled
+- Click Browse Plugins
+- Find the Plugin in the `Tools & Utilities` section. 
+- Click `Install`
+
+To install the Plugin from file: 
+- Download the [latest release of `ConvertUnitPlugin.js`](https://github.com/Alastor-git/firebot-unit-converter/releases/download/1.4.0/firebot-unit-converter.js). 
 - In Firebot, access `File/Open Data Folder` to open your stream profile. 
 - Paste `firebot-convert-unit.js` in the `scripts` folder. 
 - In Firebot's `Settings/Plugins & Scripts`
     - Set `Plugins & Scripts` to `Enabled`
-    - Open `Install From File` and select `ConvertUnitPlugin.js`
+    - Open `Install From File` and select `firebot-unit-converter.js`
 
 The replace variables should now be available in the `Numbers` section. 
 
