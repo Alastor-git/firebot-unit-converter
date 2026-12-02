@@ -13,7 +13,7 @@ const plugin: Plugin<Params> = {
     name: "Unit Converter Plugin",
     description: packageInfo.description,
     icon: {
-      type: "font-awesome", // TODO: Choose and icon
+      type: "font-awesome",
       name: "fa-calculator",
       color: "#a106de",
     },
@@ -21,6 +21,7 @@ const plugin: Plugin<Params> = {
     author: packageInfo.author,
     tags: [], 
     repo: "https://github.com/Alastor-git/firebot-unit-converter",
+    minimumFirebotVersion: {major: 5, minor: 67},
   },
   registers: {
     variables: [unitMathVariable, unitConvertVariable],

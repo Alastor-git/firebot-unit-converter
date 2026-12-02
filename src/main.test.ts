@@ -8,7 +8,7 @@ test("Validate the plugin definition", () => {
   expect(plugin.onUnload).not.toBeUndefined();
 });
 
-test("registers exposes the message parameter", () => {
+test("registers registers the variables", () => {
   expect(plugin.registers).not.toBeUndefined();
   expect(plugin.registers?.variables).not.toBeUndefined();
   expect(plugin.registers?.variables?.length).toBe(2);
